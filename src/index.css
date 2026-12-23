@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  /* FirstGear — "The Road to Licence" Palette */
+  --color-asphalt: #1f2328;
+  --color-asphalt-light: #2d333b;
+  --color-asphalt-soft: #3f4752;
+  --color-signal: #ffc400;
+  --color-signal-dark: #c99700;
+  --color-signal-tint: #fff6d1;
+  --color-lplate: #d7262b;
+  --color-lplate-dark: #a61b1f;
+  --color-lplate-tint: #fdebec;
+  --color-go: #1e8e5a;
+  --color-go-dark: #156640;
+  --color-go-tint: #e4f4ec;
+  --color-paper: #fafaf7;
+  --color-paper-warm: #f2f1eb;
+  --color-paper-line: #dedcd2;
+  --color-muted: #5a6068;
+
+  /* Typography */
+  --font-display: "Overpass", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-paper);
+    color: var(--color-asphalt);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: rgba(255, 196, 0, 0.25);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  /* High-visibility keyboard focus ring using Signal Yellow + Asphalt contrast */
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: radial-gradient(rgba(31, 35, 40, 0.045) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+/* Road-marking decorative textures */
+.road-dash-x {
+  background-image: repeating-linear-gradient(
+    to right,
+    #ffc400 0px,
+    #ffc400 18px,
+    transparent 18px,
+    transparent 34px
+  );
+}
+
+.road-dash-x-subtle {
+  background-image: repeating-linear-gradient(
+    to right,
+    #dedcd2 0px,
+    #dedcd2 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+.road-dash-y {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #c8c5b8 0px,
+    #c8c5b8 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+/* Crisp reflective card border style — no soft SaaS shadows */
+.road-card {
+  background: #ffffff;
+  border: 2px solid #1f2328;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #1f2328;
+}
+
+.road-card-soft {
+  background: #ffffff;
+  border: 1.5px solid #dedcd2;
+  border-radius: 14px;
+}
+
+/* Indian L-plate subtle corner accent */
+.l-plate-badge {
+  background: #ffffff;
+  border: 2px solid #1f2328;
+  box-shadow: 0 2px 0 #1f2328;
+}
+
+/* Gentle vehicle idle animation along the winding road */
+@keyframes vehicleIdle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes nowPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-vehicle-idle {
+  animation: vehicleIdle 2.8s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s ease-out infinite;
+}
+
+.animate-now-pulse {
+  animation: nowPulse 1.8s ease-in-out infinite;
+}
+
+/* Respect user reduced-motion setting strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Safe area helper for phones with gesture bars */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Clean custom scrollbar for horizontal road lanes */
+.lane-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.lane-scroll::-webkit-scrollbar-track {
+  background: #f2f1eb;
+  border-radius: 999px;
+}
+.lane-scroll::-webkit-scrollbar-thumb {
+  background: #1f2328;
+  border-radius: 999px;
+}
+
+/* Clean print layout for PDF export of GST Invoices & Owner Reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .road-card,
+  .road-card-soft {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}
